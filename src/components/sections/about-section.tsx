@@ -51,12 +51,12 @@ export default function AboutSection() {
                         Our approach is collaborative and transparent. We work as an extension of your team to uncover insights, challenge assumptions, and deliver solutions that not only look beautiful but also perform flawlessly and drive growth.
                     </p>
                 </div>
-                <div className={cn("relative h-80 w-full overflow-hidden rounded-lg shadow-2xl lg:h-full transition-all duration-1000 ease-out delay-400", isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95")}>
+                <div className={cn("relative h-80 w-full overflow-hidden rounded-lg shadow-2xl lg:h-full transition-all duration-1000 ease-out delay-400 group", isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95")}>
                      <Image
                         src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop"
                         alt="A team of designers and engineers collaborating"
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                         data-ai-hint="team collaboration office"
                     />
                 </div>

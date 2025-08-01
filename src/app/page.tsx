@@ -4,6 +4,7 @@ import CapabilitiesSection from "@/components/sections/capabilities-section";
 import WorkSection from "@/components/sections/work-section";
 import IdeasSection from "@/components/sections/ideas-section";
 import CareersSection from "@/components/sections/careers-section";
+import PartnersSection from "@/components/sections/partners-section";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <AboutSection />
       <CapabilitiesSection />
       <WorkSection />
+      <PartnersSection />
       <IdeasSection />
       <CareersSection />
     </>

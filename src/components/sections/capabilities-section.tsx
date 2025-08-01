@@ -21,7 +21,11 @@ export default function CapabilitiesSection() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIsVisible(entry.isIntersecting);
+          if(entry.isIntersecting) {
+            setIsVisible(true);
+          } else {
+            setIsVisible(false);
+          }
         });
       },
       { threshold: 0.1 }
@@ -61,7 +65,7 @@ export default function CapabilitiesSection() {
               >
                 <CardHeader>
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Icon className="h-8 w-8" />
+                    <Icon className="h-8 w-8 transition-transform duration-300 group-hover:rotate-12" />
                   </div>
                   <CardTitle className="font-headline text-2xl">
                     {capability.title}
