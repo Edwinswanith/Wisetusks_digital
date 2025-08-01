@@ -16,13 +16,12 @@ export default function WorkSection() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0', 10);
             setActiveCard(cardIndex);
-            return; // Exit after finding the first intersecting element
           }
-        }
+        });
       },
       {
         root: null, // viewport
@@ -41,7 +40,7 @@ export default function WorkSection() {
         if (ref) observer.unobserve(ref);
       });
     };
-  }, [cardRefs]);
+  }, []);
 
   return (
     <section id="work" className="py-20 lg:py-32 overflow-hidden bg-background" ref={sectionRef}>
