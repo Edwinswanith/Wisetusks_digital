@@ -56,11 +56,11 @@ export default function HeroSection() {
             priority={index === 0}
             className={cn(
               "object-cover transition-opacity duration-1000 ease-in-out", // Slower fade
-              index === currentImageIndex ? "opacity-20" : "opacity-0" // Darker overlay effect
+              index === currentImageIndex ? "opacity-40" : "opacity-0"
             )}
           />
         ))}
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
       <div className="container relative z-10 flex flex-1 flex-col items-center justify-center text-center text-white">
