@@ -56,8 +56,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <p className="mt-4 text-xl text-muted-foreground font-body">{study.title}</p>
         </header>
 
-        <div className="container my-8">
-            <div className="relative h-[500px] w-full overflow-hidden rounded-2xl shadow-2xl">
+        <div className="container my-8 flex justify-center">
+            <div className="relative h-[500px] w-full max-w-6xl overflow-hidden rounded-2xl shadow-2xl">
                 <Image
                     src={study.image}
                     alt={study.title}
@@ -77,8 +77,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                     <p className="leading-relaxed">{study.content}</p>
                 </section>
                 
-                <section>
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl shadow-lg">
+                <section className="flex justify-center">
+                    <div className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-xl shadow-lg">
                         <Image 
                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
                             alt="Detailed project image"
