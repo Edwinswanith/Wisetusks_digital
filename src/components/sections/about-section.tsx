@@ -1,10 +1,46 @@
+"use client";
+
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Button } from '../ui/button';
-import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function AboutSection() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section id="about" className="py-20 lg:py-32 animate-fade-in-up">
+    <section 
+      id="about" 
+      ref={sectionRef}
+      className={cn(
+        "py-20 lg:py-32 transition-opacity duration-1000 ease-out",
+        isVisible ? "opacity-100" : "opacity-0"
+      )}
+    >
         <div className="container">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
                 <div className="space-y-6">
