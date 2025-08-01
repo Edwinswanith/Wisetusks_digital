@@ -63,7 +63,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-black/50" />
       </div>
 
-      <div className="container relative z-10 flex flex-1 flex-col items-center justify-center text-center text-primary-foreground">
+      <div className="container relative z-10 flex flex-1 flex-col items-center justify-center text-center text-white">
         <h1 className="font-headline text-5xl font-bold leading-tight tracking-tighter md:text-7xl lg:text-8xl">
           {headlines.map((line, index) => (
             <span key={index} className="block overflow-hidden">
@@ -75,7 +75,7 @@ export default function HeroSection() {
         </h1>
       </div>
       
-      <div className={cn("relative z-10 mb-8 flex flex-col items-center gap-2 text-sm text-primary-foreground transition-opacity duration-500", visibleHeadlines[headlines.length - 1] ? "opacity-100" : "opacity-0")}>
+      <div className={cn("relative z-10 mb-8 flex flex-col items-center gap-2 text-sm text-white transition-opacity duration-500", visibleHeadlines[headlines.length - 1] ? "opacity-100" : "opacity-0")}>
         <span className="font-medium">Scroll to explore</span>
         <ArrowDown className="h-4 w-4 animate-bob" />
       </div>
