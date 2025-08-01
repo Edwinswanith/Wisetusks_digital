@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+import ScrollingCube from "@/components/scrolling-cube";
 
 export const metadata: Metadata = {
   title: "Huge Inc. | Digital Agency",
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background text-foreground">
         <div className="relative flex min-h-dvh flex-col">
           <SiteHeader />
+          <ScrollingCube />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </div>

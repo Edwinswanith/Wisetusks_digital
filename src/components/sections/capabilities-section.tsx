@@ -23,17 +23,21 @@ export default function CapabilitiesSection() {
         </div>
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((capability, index) => {
+            const Icon = iconMap[capability.title];
             return (
-              <div key={capability.title}>
-                  <div className="flex items-start gap-4">
-                    <span className="font-headline text-primary text-lg font-bold">0{index + 1}</span>
-                    <div>
-                        <h3 className="font-headline text-2xl font-bold mb-2">
-                            {capability.title}
-                        </h3>
-                        <p className="text-muted-foreground font-body text-lg">
-                            {capability.description}
-                        </p>
+              <div key={capability.title} className="group relative overflow-hidden rounded-lg border bg-secondary p-8 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                 <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-primary/10 opacity-0 transition-all duration-500 group-hover:scale-[10] group-hover:opacity-100" />
+                 <div className="relative">
+                    <div className="flex items-start gap-4">
+                        <span className="font-headline text-primary text-lg font-bold">0{index + 1}</span>
+                        <div>
+                            <h3 className="font-headline text-2xl font-bold mb-2">
+                                {capability.title}
+                            </h3>
+                            <p className="text-muted-foreground font-body text-lg">
+                                {capability.description}
+                            </p>
+                        </div>
                     </div>
                   </div>
               </div>

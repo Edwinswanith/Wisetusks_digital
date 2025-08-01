@@ -1,3 +1,6 @@
+
+"use client";
+
 import { caseStudies } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -5,35 +8,36 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { Metadata } from 'next'
+import { useState, useEffect } from 'react';
 
-type Props = {
-  params: { slug: string }
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const study = caseStudies.find((s) => s.slug === params.slug);
-
-  if (!study) {
-    return {
-      title: 'Case Study Not Found',
-    }
-  }
-
-  return {
-    title: `${study.title} | Huge Inc. Case Study`,
-    description: study.description,
-  }
-}
-
-export function generateStaticParams() {
-  return caseStudies.map((study) => ({
-    slug: study.slug,
-  }));
-}
+// NOTE: We are making this a client component to enable the parallax scroll effect.
+// Metadata generation is not directly supported in client components in the same way,
+// so we will manage the document title manually.
 
 export default function CaseStudyPage({ params }: { params: { slug: string } }) {
+  const [scrollY, setScrollY] = useState(0);
+
+  const handleScroll = () => {
+    setScrollY(window.scrollY);
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+  
   const study = caseStudies.find((s) => s.slug === params.slug);
+
+  useEffect(() => {
+    if (study) {
+      document.title = `${study.title} | Huge Inc. Case Study`;
+    } else {
+      document.title = 'Case Study Not Found';
+    }
+  }, [study]);
+
 
   if (!study) {
     notFound();
@@ -53,7 +57,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </header>
 
         <div className="container my-8">
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-2xl">
+            <div className="relative h-[500px] w-full overflow-hidden rounded-2xl shadow-2xl">
                 <Image
                     src={study.image}
                     alt={study.title}
@@ -61,6 +65,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                     fill
                     className="object-cover"
                     priority
+                    style={{ transform: `translateY(${scrollY * 0.2}px)` }}
                 />
             </div>
         </div>
