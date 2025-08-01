@@ -84,10 +84,10 @@ export default function WorkSection() {
             >
                 <div className={cn("container transition-all duration-500 ease-out", activeCard === index ? "opacity-100 scale-100" : "opacity-20 scale-95")}>
                     <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                        <div className={cn("transition-all duration-1000", activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0')}>
+                        <div className={cn("transition-all duration-700", activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0')}>
                             <h3 className="font-headline text-4xl md:text-6xl font-bold">{study.title}</h3>
                         </div>
-                        <div className={cn("transition-all duration-1000 delay-200", activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0')}>
+                        <div className={cn("transition-all duration-700 delay-200", activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0')}>
                            <p className="font-body text-lg text-white/80">{study.description}</p>
                            <Button asChild variant="link" className="p-0 mt-4 text-lg">
                                <Link href={`/work/${study.slug}`}>View Case Study &rarr;</Link>
