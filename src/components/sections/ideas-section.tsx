@@ -1,12 +1,47 @@
+"use client";
+
+import { useState, useEffect, useRef } from 'react';
 import { ideas } from "@/lib/data";
 import { ArrowRight, Download, BookOpen } from "lucide-react";
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function IdeasSection() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section id="ideas" className="py-20 lg:py-32 bg-secondary animate-fade-in-up">
+    <section 
+      id="ideas" 
+      ref={sectionRef}
+      className="py-20 lg:py-32 bg-secondary overflow-hidden"
+    >
       <div className="container">
-        <div className="mb-12 text-center">
+        <div className={cn("mb-12 text-center transition-all duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
           <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
             Our Ideas
           </h2>
@@ -15,8 +50,16 @@ export default function IdeasSection() {
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {ideas.map((idea) => (
-            <Link href="#" key={idea.title} className="group block">
+          {ideas.map((idea, index) => (
+            <Link 
+              href="#" 
+              key={idea.title} 
+              className={cn(
+                "group block transition-all duration-700 ease-out",
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              )}
+              style={{ transitionDelay: `${index * 150}ms` }}
+            >
                 <div className="overflow-hidden rounded-lg">
                     <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 group-hover:shadow-2xl">
                         <div className="absolute inset-0 bg-background" />
