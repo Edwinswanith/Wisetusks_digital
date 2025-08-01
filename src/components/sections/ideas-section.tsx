@@ -4,34 +4,48 @@ import Link from 'next/link';
 
 export default function IdeasSection() {
   return (
-    <section id="ideas" className="py-20 lg:py-32 bg-background">
+    <section id="ideas" className="py-20 lg:py-32 bg-secondary">
       <div className="container">
-        <div className="mb-12">
+        <div className="mb-12 text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
-            Ideas —
+            Our Ideas
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground font-body">
-            We uncover the trends and perspectives that shape the future of digital experiences and business growth.
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Insights and inspiration from the forefront of digital innovation.
           </p>
         </div>
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {ideas.map((idea) => (
             <Link href="#" key={idea.title} className="group block">
-                <div>
-                    <div className="text-sm text-muted-foreground font-bold uppercase mb-2 tracking-wider">{idea.category}</div>
-                    <h3 className="font-headline text-2xl font-bold mb-4">{idea.title}</h3>
+                <div className="overflow-hidden rounded-lg">
+                    <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 group-hover:shadow-2xl">
+                        <div className="absolute inset-0 bg-background" />
+                        <div className="p-8 flex flex-col justify-between h-full">
+                           <div>
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
+                                {idea.type === 'Read' ? 
+                                    <BookOpen className="h-4 w-4" /> : 
+                                    <Download className="h-4 w-4" /> 
+                                }
+                                <span>{idea.type}</span>
+                                </div>
+                                
+                                <h3 className="font-headline text-2xl font-semibold">
+                                    {idea.title}
+                                </h3>
+                           </div>
+                           <div className="flex items-center gap-2 font-semibold text-primary">
+                                <span>{idea.type === 'Read' ? 'Read article' : 'Download now'}</span>
+                                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div className="flex items-center gap-2 font-semibold text-primary">
-                    <span>{idea.type === 'Read' ? 'Read article' : 'Download now'}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <div className="mt-4">
+                    <p className="text-muted-foreground">{idea.description}</p>
                 </div>
             </Link>
           ))}
-        </div>
-        <div className="mt-16 text-center">
-            <Link href="/ideas" className="font-bold text-lg text-primary hover:underline">
-                Explore all Ideas
-            </Link>
         </div>
       </div>
     </section>

@@ -6,8 +6,8 @@ import SiteFooter from "@/components/site-footer";
 import ScrollingCube from "@/components/scrolling-cube";
 
 export const metadata: Metadata = {
-  title: "Huge Inc. | Digital Agency",
-  description: "We are a global experience agency that creates innovative products and experiences, driving growth for the world’s most ambitious brands.",
+  title: "Wisetusks Digital Showcase",
+  description: "Future-defining work by Wisetusks, a digital innovation agency.",
   icons: {
     icon: "/favicon.ico",
   },

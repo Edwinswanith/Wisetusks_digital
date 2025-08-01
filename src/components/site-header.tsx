@@ -45,8 +45,8 @@ export default function SiteHeader() {
       >
         <div className="container flex h-20 items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Icons.logo className="h-8 w-auto text-foreground" />
-            <span className="hidden font-headline text-2xl font-bold sm:inline-block">Huge</span>
+            <Icons.logo className="h-8 w-auto" />
+            <span className="hidden font-headline text-2xl font-bold sm:inline-block">Wisetusks</span>
           </Link>
           
           <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">

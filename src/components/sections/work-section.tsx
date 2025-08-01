@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export default function WorkSection() {
   return (
-    <section id="work" className="py-20 lg:py-32 overflow-hidden bg-secondary text-secondary-foreground">
+    <section id="work" className="py-20 lg:py-32 overflow-hidden bg-secondary">
       <div className="container">
         <div className="mb-12 text-center">
           <h2 className="font-headline text-5xl font-bold tracking-tight md:text-6xl">
