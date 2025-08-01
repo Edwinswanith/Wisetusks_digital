@@ -4,108 +4,103 @@
 import { caseStudies } from "@/lib/data";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import useEmblaCarousel from 'embla-carousel-react'
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function WorkSection() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev()
-  }, [emblaApi])
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext()
-  }, [emblaApi])
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => {
-      setActiveIndex(emblaApi.selectedScrollSnap());
+    const handleScroll = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const { top, height } = section.getBoundingClientRect();
+      const scrollableHeight = height - window.innerHeight;
+      const scrollY_within_section = -top;
+
+      // Ensure we don't go below 0 or above the max scroll height
+      if (scrollY_within_section < 0 || top > 0) {
+        if (activeIndex !== 0) setActiveIndex(0);
+        return;
+      }
+      if (scrollY_within_section > scrollableHeight + 100) {
+        if (activeIndex !== caseStudies.length - 1) setActiveIndex(caseStudies.length - 1);
+        return;
+      }
+
+      // Determine the active index based on scroll position
+      const progress = scrollY_within_section / scrollableHeight;
+      const newIndex = Math.min(Math.floor(progress * caseStudies.length), caseStudies.length - 1);
+      
+      if (newIndex !== activeIndex) {
+        setActiveIndex(newIndex);
+      }
     };
-    emblaApi.on("select", onSelect);
-    return () => {
-      emblaApi.off("select", onSelect);
-    };
-  }, [emblaApi]);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [activeIndex]);
+  
+  const activeStudy = caseStudies[activeIndex];
 
   return (
-    <section id="work" className="relative w-full overflow-hidden bg-black text-white" >
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
-          {caseStudies.map((study, index) => (
-            <div 
-              key={study.id}
-              className="relative flex min-w-0 flex-[0_0_100%] h-dvh items-center justify-center p-8"
-            >
-              {/* Background Image */}
-               <Image
-                src={study.image}
-                alt={study.title}
-                data-ai-hint={study.dataAiHint}
-                fill
-                priority={index === 0}
-                className={cn(
-                    "object-cover transition-opacity duration-1000 ease-in-out",
-                    activeIndex === index ? "opacity-30" : "opacity-0"
-                )}
-              />
-              <div className="container relative z-10 mx-auto text-center">
-                <div className={cn("transition-all duration-700 ease-out", activeIndex === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12")}>
-                    <div className="absolute top-1/2 left-8 -translate-y-[150px]">
-                        <p className="text-lg font-code text-muted-foreground">W — {String(index + 1).padStart(2, '0')}</p>
-                        <h2 className="font-headline text-8xl font-bold text-left">{study.brand}</h2>
-                    </div>
+    <section 
+        ref={sectionRef} 
+        id="work" 
+        className="relative bg-black text-white" 
+        style={{ height: `${caseStudies.length * 125}vh` }}
+    >
+      <div className="sticky top-0 flex h-dvh w-full flex-col items-center justify-center overflow-hidden">
+        {/* Background Images */}
+        {caseStudies.map((study, index) => (
+          <Image
+            key={study.id}
+            src={study.image}
+            alt={study.title}
+            data-ai-hint={study.dataAiHint}
+            fill
+            priority={index === 0}
+            className={cn(
+              "absolute inset-0 object-cover transition-opacity duration-1000 ease-in-out",
+              activeIndex === index ? "opacity-30" : "opacity-0"
+            )}
+          />
+        ))}
 
-                    <div className="relative mx-auto w-full max-w-lg aspect-[4/3]">
-                        <Image
-                            src={study.image}
-                            alt={study.title}
-                            data-ai-hint={study.dataAiHint}
-                            fill
-                            className={cn(
-                                "object-contain transition-all duration-1000 ease-out",
-                                activeIndex === index ? "opacity-100 scale-100" : "opacity-0 scale-90"
-                            )}
-                        />
+        <div className="container relative z-10 mx-auto flex h-full items-center">
+            {/* Text Content */}
+            <div className="w-full">
+                {caseStudies.map((study, index) => (
+                     <div key={study.id} className={cn("absolute inset-0 flex flex-col justify-center items-center text-center transition-opacity duration-700 ease-out", activeIndex === index ? "opacity-100" : "opacity-0 pointer-events-none")}>
+                        <div className={cn("transition-all duration-1000 ease-out", activeIndex === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12")}>
+                            <h2 className="font-headline text-5xl md:text-7xl font-bold">{study.brand}</h2>
+                            <p className="mt-4 max-w-xl mx-auto text-lg md:text-xl text-muted-foreground">{study.description}</p>
+                            <Button asChild variant="link" className="mt-6 text-lg text-white">
+                                <Link href={`/work/${study.slug}`}>View Case Study <ArrowRight /></Link>
+                            </Button>
+                        </div>
                     </div>
-                    
-                    <div className="mt-8 max-w-md mx-auto">
-                        <p className="text-xl text-muted-foreground">{study.description}</p>
-                        <Button asChild variant="link" className="mt-4 text-lg text-white">
-                            <Link href={`/work/${study.slug}`}>View Case Study <ArrowRight /></Link>
-                        </Button>
-                    </div>
-                </div>
-              </div>
+                ))}
             </div>
+        </div>
+        
+         {/* Progress Dots */}
+        <div className="absolute bottom-8 right-8 z-20 flex flex-col items-center gap-3">
+          {caseStudies.map((_, index) => (
+            <div
+              key={index}
+              className={cn(
+                "h-2 w-2 rounded-full transition-all duration-300",
+                activeIndex === index ? "w-2 bg-primary scale-150" : "bg-muted/50"
+              )}
+            />
           ))}
         </div>
       </div>
-       <div className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 flex items-center gap-4">
-            <Button onClick={scrollPrev} variant="outline" size="icon" className="bg-transparent text-white hover:bg-white/10 hover:text-white">
-                <ArrowLeft />
-            </Button>
-            <div className="flex items-center gap-2">
-            {caseStudies.map((_, index) => (
-                <button 
-                    key={index} 
-                    onClick={() => emblaApi?.scrollTo(index)}
-                    className={cn(
-                        "h-2 w-2 rounded-full transition-all",
-                        activeIndex === index ? "w-8 bg-primary" : "bg-muted/50"
-                    )}
-                />
-            ))}
-            </div>
-            <Button onClick={scrollNext} variant="outline" size="icon" className="bg-transparent text-white hover:bg-white/10 hover:text-white">
-                <ArrowRight />
-            </Button>
-        </div>
     </section>
   );
 }
