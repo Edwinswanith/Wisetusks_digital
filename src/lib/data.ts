@@ -1,3 +1,4 @@
+
 export const capabilities = [
   {
     title: "AI Transformation",
@@ -32,7 +33,7 @@ export const caseStudies = [
     title: "Introducing an Intelligent Experience to the 2024 Paris Olympics.",
     description: "Introducing an Intelligent Experience to the 2024 Paris Olympics.",
     content: "We partnered with NBCU to create a revolutionary viewing experience for the 2024 Paris Olympics. By integrating AI-powered features, we provided personalized content recommendations, real-time athlete stats, and interactive event timelines, transforming how millions of viewers engaged with the Games.",
-    image: "https://images.unsplash.com/photo-1503792424828-b4f85348383a?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1628102493699-a43016259169?q=80&w=800&auto=format&fit=crop",
     tags: ["Intelligent Marketing", "AI Transformation"],
     dataAiHint: "olympics paris eiffel tower"
   },
@@ -43,7 +44,7 @@ export const caseStudies = [
     title: "Driving digital transformation to create a multi-billion dollar sales channel.",
     description: "Driving digital transformation to create a multi-billion dollar sales channel.",
     content: "Our work with McDonald's involved a complete digital transformation of their customer experience. We designed and built a scalable, cloud-native mobile app and kiosk system, creating a new multi-billion dollar sales channel and setting the standard for the fast-food industry.",
-    image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?q=80&w=800&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1628102493699-a43016259169?q=80&w=800&auto=format&fit=crop",
     tags: ["Product & Platform Innovation", "Intelligent Marketing"],
     dataAiHint: "mcdonalds burger fries"
   },

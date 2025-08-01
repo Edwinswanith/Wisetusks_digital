@@ -1,7 +1,12 @@
+
+"use client";
+
 import Image from "next/image";
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { caseStudies } from "@/lib/data";
+import { useEffect, useRef, useState } from 'react';
+import { cn } from "@/lib/utils";
 
 type CaseStudy = typeof caseStudies[0];
 
@@ -10,8 +15,42 @@ interface CaseStudyCardProps {
 }
 
 export default function CaseStudyCard({ study }: CaseStudyCardProps) {
+  const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => {
+      if (cardRef.current) {
+        observer.unobserve(cardRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <Link href={`/work/${study.slug}`} className="group w-full max-w-sm flex-shrink-0 snap-start [transform-style:preserve-3d] md:max-w-md lg:max-w-lg">
+    <Link 
+      href={`/work/${study.slug}`} 
+      ref={cardRef}
+      className={cn(
+        "group w-full flex-shrink-0 snap-start [transform-style:preserve-3d] transition-all duration-700 ease-out",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+      )}
+    >
       <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 group-hover:shadow-2xl">
         <Image
           src={study.image}
@@ -31,7 +70,7 @@ export default function CaseStudyCard({ study }: CaseStudyCardProps) {
             <span className="text-xl font-bold text-white">{study.brand}</span>
         </div>
       </div>
-      <div className="transition-transform duration-300 group-hover:[transform:translateZ(20px)]">
+      <div className="transition-transform duration-300 group-hover:[transform:translateZ(20px)] text-center">
         <p className="font-body text-lg">{study.description}</p>
       </div>
     </Link>

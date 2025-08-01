@@ -1,13 +1,25 @@
+
+"use client";
+
 import { caseStudies } from "@/lib/data";
 import CaseStudyCard from "@/components/case-study-card";
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  title: 'Our Work | Huge Inc.',
-  description: 'Browse our portfolio of case studies and see how we partner with ambitious brands to create future-defining digital experiences.',
-}
+// Manually defining metadata for client component
+// export const metadata: Metadata = {
+//   title: 'Our Work | Huge Inc.',
+//   description: 'Browse our portfolio of case studies and see how we partner with ambitious brands to create future-defining digital experiences.',
+// }
 
 export default function WorkPage() {
+  if (typeof document !== 'undefined') {
+    document.title = 'Our Work | Huge Inc.';
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) {
+      descriptionMeta.setAttribute('content', 'Browse our portfolio of case studies and see how we partner with ambitious brands to create future-defining digital experiences.');
+    }
+  }
+
     return (
         <main className="pt-20 bg-background">
              <section id="work" className="py-20 lg:py-32 overflow-hidden">
@@ -20,7 +32,7 @@ export default function WorkPage() {
                         Ambitious work for ambitious brands.
                     </p>
                     </div>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="flex flex-col gap-16">
                         {caseStudies.map((study) => (
                             <CaseStudyCard key={study.id} study={study} />
                         ))}

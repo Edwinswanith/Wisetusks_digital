@@ -1,12 +1,14 @@
+
+"use client";
+
 import { caseStudies } from "@/lib/data";
 import CaseStudyCard from "../case-study-card";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "../ui/button";
 import Link from "next/link";
-
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 export default function WorkSection() {
-
   return (
     <section id="work" className="py-20 lg:py-32 overflow-hidden bg-secondary text-secondary-foreground">
       <div className="container">
@@ -18,7 +20,7 @@ export default function WorkSection() {
             Ambitious work for ambitious brands.
           </p>
         </div>
-         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+         <div className="flex flex-col gap-16">
             {caseStudies.map((study) => (
                 <CaseStudyCard key={study.id} study={study} />
             ))}
