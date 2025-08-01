@@ -39,7 +39,7 @@ export const caseStudies = [
     title: 'Complete Brand Identity Development',
     description: 'Crafting a compelling brand identity to stand out in a crowded market.',
     content: 'We partnered with a new consumer startup to build their brand from the ground up. This included logo design, messaging, and a full brand style guide. The new identity successfully launched the brand, achieving high recall and positive consumer sentiment.',
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=1600&auto=format&fit=crop",
     tags: ['Intelligent Marketing', 'Branding'],
     dataAiHint: "branding strategy meeting"
   },
@@ -50,7 +50,7 @@ export const caseStudies = [
     title: 'Integrated Promotional Strategy for a Product Launch',
     description: 'Creating buzz and driving sales for a new product release.',
     content: 'For a major tech product launch, we developed an integrated promotional strategy that combined influencer marketing, public relations, and launch events. The campaign generated over 500 million impressions and exceeded pre-order targets by 40%.',
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?q=80&w=1600&auto=format&fit=crop",
     tags: ['Intelligent Marketing'],
     dataAiHint: "product launch event"
   },
@@ -72,7 +72,7 @@ export const caseStudies = [
     title: 'Streamlining Workflows with AI',
     description: 'Boosting productivity by automating repetitive business processes.',
     content: 'We implemented a custom AI automation solution for a large enterprise client to streamline their internal workflows. By automating data entry, report generation, and customer support triage, we reduced manual effort by 80% and allowed their team to focus on high-value strategic tasks, significantly improving overall productivity.',
-    image: 'https://images.unsplash.com/photo-1677756119517-756a188d2278?q=80&w=1600&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
     tags: ['AI Transformation'],
     dataAiHint: 'automation workflow charts'
   }
