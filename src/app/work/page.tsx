@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { caseStudies } from "@/lib/data";
@@ -14,7 +12,7 @@ import type { Metadata } from 'next'
 
 export default function WorkPage() {
   if (typeof document !== 'undefined') {
-    document.title = 'Our Work | Huge Inc.';
+    document.title = 'Our Work | Wisetusks';
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) {
       descriptionMeta.setAttribute('content', 'Browse our portfolio of case studies and see how we partner with ambitious brands to create future-defining digital experiences.');
@@ -33,7 +31,7 @@ export default function WorkPage() {
                         Ambitious work for ambitious brands.
                     </p>
                     </div>
-                    <div className="flex flex-col gap-16">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
                         {caseStudies.map((study, index) => (
                             <CaseStudyCard key={study.id} study={study} index={index} />
                         ))}

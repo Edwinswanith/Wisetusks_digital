@@ -2,35 +2,98 @@
 "use client";
 
 import { caseStudies } from "@/lib/data";
-import CaseStudyCard from "../case-study-card";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export default function WorkSection() {
+  const [activeCard, setActiveCard] = useState(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0', 10);
+            setActiveCard(cardIndex);
+          }
+        });
+      },
+      {
+        rootMargin: '-50% 0px -50% 0px',
+        threshold: 0,
+      }
+    );
+
+    cardRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      cardRefs.current.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, []);
+
   return (
-    <section id="work" className="py-20 lg:py-32 overflow-hidden bg-secondary">
-      <div className="container">
-        <div className="mb-12 text-center">
-          <h2 className="font-headline text-5xl font-bold tracking-tight md:text-6xl">
-            Work—
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground mx-auto font-body">
-            Ambitious work for ambitious brands.
-          </p>
+    <section id="work" className="py-20 lg:py-32 overflow-hidden bg-background" ref={sectionRef}>
+      <div className="container mb-12 text-center">
+        <h2 className="font-headline text-5xl font-bold tracking-tight md:text-6xl">
+          Work—
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground mx-auto font-body">
+          Ambitious work for ambitious brands.
+        </p>
+      </div>
+
+      <div className="relative">
+        <div className="sticky top-0 h-dvh flex items-center justify-center">
+            <div className="relative w-full h-full">
+                {caseStudies.map((study, index) => (
+                    <Image
+                    key={study.id}
+                    src={study.image}
+                    alt={study.title}
+                    data-ai-hint={study.dataAiHint}
+                    fill
+                    className={cn(
+                        "object-cover transition-opacity duration-1000 ease-in-out",
+                        activeCard === index ? "opacity-100" : "opacity-0"
+                    )}
+                    />
+                ))}
+                <div className="absolute inset-0 bg-black/60" />
+            </div>
         </div>
-         <div className="flex flex-col gap-16">
-            {caseStudies.map((study, index) => (
-                <CaseStudyCard key={study.id} study={study} index={index} />
-            ))}
-        </div>
-        <div className="mt-16 text-center">
-            <Button asChild size="lg">
-                <Link href="/work">
-                    See All Work
-                </Link>
-            </Button>
+
+        <div className="relative z-10 -mt-[100dvh]">
+          {caseStudies.map((study, index) => (
+            <div
+              key={study.id}
+              ref={(el) => cardRefs.current[index] = el}
+              data-index={index}
+              className="h-dvh flex items-center justify-center text-white"
+            >
+                <div className={cn("container transition-opacity duration-1000", activeCard === index ? "opacity-100" : "opacity-20")}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                        <div className="transform transition-all duration-1000" style={{ transform: activeCard === index ? 'none' : 'translateY(20px)' }}>
+                            <h3 className="font-headline text-4xl md:text-6xl font-bold">{study.title}</h3>
+                        </div>
+                        <div className="transform transition-all duration-1000" style={{ transform: activeCard === index ? 'none' : 'translateY(20px)' }}>
+                           <p className="font-body text-lg text-white/80">{study.description}</p>
+                           <Button asChild variant="link" className="p-0 mt-4 text-lg">
+                               <Link href={`/work/${study.slug}`}>View Case Study &rarr;</Link>
+                           </Button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
