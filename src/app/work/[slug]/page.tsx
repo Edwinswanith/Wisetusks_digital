@@ -80,7 +80,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 <section>
                     <div className="relative aspect-video w-full overflow-hidden rounded-xl shadow-lg">
                         <Image 
-                            src="https://placehold.co/1200x800"
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
                             alt="Detailed project image"
                             fill
                             className="object-cover"

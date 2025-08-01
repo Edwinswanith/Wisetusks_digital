@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -6,9 +7,9 @@ import { cn } from "@/lib/utils";
 import { ArrowDown } from "lucide-react";
 
 const images = [
-  { src: "https://placehold.co/1920x1080", dataAiHint: "abstract technology" },
-  { src: "https://placehold.co/1920x1080", dataAiHint: "modern architecture" },
-  { src: "https://placehold.co/1920x1080", dataAiHint: "data visualization" },
+  { src: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop", dataAiHint: "abstract technology" },
+  { src: "https://images.unsplash.com/photo-1542370285-b8eb8317691c?q=80&w=1920&auto=format&fit=crop", dataAiHint: "modern architecture" },
+  { src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop", dataAiHint: "data visualization" },
 ];
 
 const headlines = [

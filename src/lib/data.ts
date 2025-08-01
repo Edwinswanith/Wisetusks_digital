@@ -21,7 +21,7 @@ export const caseStudies = [
     title: "Defining the future of Google",
     description: "Defining the future of Google by driving their most ambitious initiatives.",
     content: "For over 12 years, we've partnered with Google on more than 100 engagements, from refreshing the Chrome browser icon to launching AI-driven features on their blog. Our work focuses on creating intelligent, user-centric experiences that scale to billions of users, reinforcing Google's position as a global leader in technology and innovation.",
-    image: "https://placehold.co/800x600",
+    image: "https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=800&auto=format&fit=crop",
     tags: ["AI Transformation", "Product & Platform Innovation"],
     dataAiHint: "abstract google logo"
   },
@@ -32,7 +32,7 @@ export const caseStudies = [
     title: "Introducing an Intelligent Experience to the 2024 Paris Olympics.",
     description: "Introducing an Intelligent Experience to the 2024 Paris Olympics.",
     content: "We partnered with NBCU to create a revolutionary viewing experience for the 2024 Paris Olympics. By integrating AI-powered features, we provided personalized content recommendations, real-time athlete stats, and interactive event timelines, transforming how millions of viewers engaged with the Games.",
-    image: "https://placehold.co/800x600",
+    image: "https://images.unsplash.com/photo-1503792424828-b4f85348383a?q=80&w=800&auto=format&fit=crop",
     tags: ["Intelligent Marketing", "AI Transformation"],
     dataAiHint: "olympics paris eiffel tower"
   },
@@ -43,7 +43,7 @@ export const caseStudies = [
     title: "Driving digital transformation to create a multi-billion dollar sales channel.",
     description: "Driving digital transformation to create a multi-billion dollar sales channel.",
     content: "Our work with McDonald's involved a complete digital transformation of their customer experience. We designed and built a scalable, cloud-native mobile app and kiosk system, creating a new multi-billion dollar sales channel and setting the standard for the fast-food industry.",
-    image: "https://placehold.co/800x600",
+    image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?q=80&w=800&auto=format&fit=crop",
     tags: ["Product & Platform Innovation", "Intelligent Marketing"],
     dataAiHint: "mcdonalds burger fries"
   },
@@ -54,7 +54,7 @@ export const caseStudies = [
     title: "Reimagining the patient experience for a leading healthcare provider.",
     description: "Reimagining the patient experience for a leading healthcare provider.",
     content: "We helped UNC Health to reimagine their patient experience by designing a unified digital platform. This included a patient portal with AI-powered appointment scheduling, personalized health recommendations, and secure communication with doctors, improving patient outcomes and operational efficiency.",
-    image: "https://placehold.co/800x600",
+    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800&auto=format&fit=crop",
     tags: ["Product & Platform Innovation", "AI Transformation"],
     dataAiHint: "doctor patient healthcare"
   },
@@ -65,7 +65,7 @@ export const caseStudies = [
     title: "Evolving the world's most popular OS brand identity.",
     description: "Evolving the world's most popular OS brand identity.",
     content: "We worked with Android to evolve their brand identity for a new era of computing. This included a refreshed logo, a new design system, and a global marketing campaign that celebrated the platform's openness and innovation, reaching billions of users worldwide.",
-    image: "https://placehold.co/800x600",
+    image: "https://images.unsplash.com/photo-1605648437341-38204894482c?q=80&w=800&auto=format&fit=crop",
     tags: ["Intelligent Marketing"],
     dataAiHint: "android logo robot"
   },
@@ -76,7 +76,7 @@ export const caseStudies = [
     title: "Creating a digital-first membership experience.",
     description: "Creating a digital-first membership experience.",
     content: "We helped Planet Fitness create a digital-first membership experience with a new mobile app. Features include AI-powered workout plans, virtual classes, and progress tracking, increasing member engagement and creating a new revenue stream for the company.",
-    image: "https://placehold.co/800x600",
+    image: "https://images.unsplash.com/photo-1548690312-e3b507d8c110?q=80&w=800&auto=format&fit=crop",
     tags: ["Product & Platform Innovation", "AI Transformation"],
     dataAiHint: "fitness gym workout"
   },

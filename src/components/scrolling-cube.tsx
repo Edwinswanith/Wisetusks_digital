@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -5,12 +6,12 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 const cubeImages = [
-    { src: 'https://placehold.co/200x200', alt: 'AI Transformation concept', dataAiHint: 'abstract AI' },
-    { src: 'https://placehold.co/200x200', alt: 'Product Innovation concept', dataAiHint: 'digital interface' },
-    { src: 'https://placehold.co/200x200', alt: 'Intelligent Marketing concept', dataAiHint: 'data analytics' },
-    { src: 'https://placehold.co/200x200', alt: 'Collaborative design process', dataAiHint: 'teamwork collaboration' },
-    { src: 'https://placehold.co/200x200', alt: 'Cloud technology architecture', dataAiHint: 'cloud computing' },
-    { src: 'https://placehold.co/200x200', alt: 'User experience design', dataAiHint: 'wireframe sketch' },
+    { src: 'https://images.unsplash.com/photo-1534723328310-e82dad3ee43f?q=80&w=200&auto=format&fit=crop', alt: 'AI Transformation concept', dataAiHint: 'abstract AI' },
+    { src: 'https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?q=80&w=200&auto=format&fit=crop', alt: 'Product Innovation concept', dataAiHint: 'digital interface' },
+    { src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=200&auto=format&fit=crop', alt: 'Intelligent Marketing concept', dataAiHint: 'data analytics' },
+    { src: 'https://images.unsplash.com/photo-1521737852577-684822132669?q=80&w=200&auto=format&fit=crop', alt: 'Collaborative design process', dataAiHint: 'teamwork collaboration' },
+    { src: 'https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?q=80&w=200&auto=format&fit=crop', alt: 'Cloud technology architecture', dataAiHint: 'cloud computing' },
+    { src: 'https://images.unsplash.com/photo-1559028006-44a36b17c16c?q=80&w=200&auto=format&fit=crop', alt: 'User experience design', dataAiHint: 'wireframe sketch' },
 ];
 
 export default function ScrollingCube() {

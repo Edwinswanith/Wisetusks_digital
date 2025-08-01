@@ -22,7 +22,7 @@ export default function CareersSection() {
           </div>
           <div className="relative h-80 w-full overflow-hidden rounded-lg lg:h-96">
             <Image
-              src="https://placehold.co/800x600"
+              src="https://images.unsplash.com/photo-1521737852577-684822132669?q=80&w=800&auto=format&fit=crop"
               alt="A diverse team working in a modern office"
               data-ai-hint="diverse team office"
               fill
