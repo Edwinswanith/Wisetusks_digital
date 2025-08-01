@@ -2,7 +2,7 @@ import CapabilitiesSection from "@/components/sections/capabilities-section";
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'What We Do | Wisetusks',
+  title: 'What We Do | Huge Inc.',
   description: 'Explore our capabilities: AI Transformation, Product & Platform Innovation, and Intelligent Marketing.',
 }
 

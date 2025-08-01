@@ -2,22 +2,13 @@ import type { SVGProps } from "react";
 
 export const Icons = {
   logo: (props: SVGProps<SVGSVGElement>) => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      viewBox="0 0 24 24" 
+      fill="currentColor"
       {...props}
     >
-      <path d="M7.21 5.54c.21-.21.43-.4.66-.58a2 2 0 0 1 2.26 0c.23.18.45.37.66.58" />
-      <path d="M11.23 2.25c.34-.34.72-.65 1.13-.9a2 2 0 0 1 2.27 0c.41.25.79.56 1.13.9" />
-      <path d="M12 22v-6" />
-      <path d="M12 16H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4" />
-      <path d="M8 6V4" />
-      <path d="M16 6V4" />
+      <path d="M9.82 2.49v19.02h4.36V2.49H9.82zm-7.33 0v19.02h4.36V2.49H2.49zm14.66 0v19.02h4.36V2.49h-4.36z" />
     </svg>
   ),
   ai: (props: SVGProps<SVGSVGElement>) => (

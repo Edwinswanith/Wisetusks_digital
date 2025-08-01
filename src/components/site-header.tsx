@@ -45,20 +45,20 @@ export default function SiteHeader() {
       >
         <div className="container flex h-20 items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Icons.logo className="h-8 w-8 text-primary" />
-            <span className="hidden font-headline text-2xl font-bold sm:inline-block">Wisetusks</span>
+            <Icons.logo className="h-8 w-auto text-foreground" />
+            <span className="hidden font-headline text-2xl font-bold sm:inline-block">Huge</span>
           </Link>
           
           <nav className="hidden items-center gap-6 text-sm font-medium lg:flex">
             {navItems.map((item) => (
-                <Link key={item.label} href={item.href} className="text-muted-foreground transition-colors hover:text-foreground">
+                <Link key={item.label} href={item.href} className="text-muted-foreground transition-colors hover:text-foreground hover:text-primary">
                     {item.label}
                 </Link>
             ))}
           </nav>
 
           <div className="flex flex-1 items-center justify-end space-x-2">
-            <Button onClick={() => setIsContactOpen(true)}>Let's Talk</Button>
+            <Button onClick={() => setIsContactOpen(true)} variant="outline">Let's Talk</Button>
             <Button
               variant="ghost"
               size="icon"
@@ -66,6 +66,7 @@ export default function SiteHeader() {
               aria-label="Open menu"
             >
               <Menu className="h-6 w-6" />
+              <span className="ml-2 hidden md:inline">Menu</span>
             </Button>
           </div>
         </div>

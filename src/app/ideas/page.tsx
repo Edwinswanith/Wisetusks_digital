@@ -2,7 +2,7 @@ import IdeasSection from "@/components/sections/ideas-section";
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Ideas | Wisetusks',
+  title: 'Ideas | Huge Inc.',
   description: 'Insights and inspiration from the forefront of digital innovation.',
 }
 

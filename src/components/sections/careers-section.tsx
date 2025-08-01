@@ -1,36 +1,33 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 
 export default function CareersSection() {
   return (
-    <section id="careers" className="py-20 lg:py-32">
+    <section id="careers" className="py-20 lg:py-32 bg-secondary">
       <div className="container">
-        <div className="relative h-[500px] overflow-hidden rounded-2xl">
-          <Image
-            src="https://placehold.co/1600x800"
-            alt="A diverse team working in a modern office"
-            data-ai-hint="diverse team office"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
-          <div className="absolute inset-0 flex flex-col items-start justify-center p-8 md:p-16 lg:p-24">
-            <div className="max-w-md text-white">
-              <h2 className="font-headline text-4xl font-bold tracking-tight text-white md:text-5xl">
-                Shape the future with us.
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+              <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
+                Careers —
               </h2>
-              <p className="mt-4 text-lg text-white/90">
-                We are a collective of dreamers and doers, united by a passion for creating work that makes a difference. Explore a career that inspires.
+              <p className="mt-4 text-lg text-muted-foreground font-body">
+                We look for bold thinkers and skilled makers who elevate the work and craft exceptional experiences.
               </p>
-              <Button asChild size="lg" className="mt-8 group">
+              <Button asChild size="lg" className="mt-8">
                 <Link href="/careers">
-                  See Job Openings
-                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                  See job openings
                 </Link>
               </Button>
-            </div>
+          </div>
+          <div className="relative h-80 w-full overflow-hidden rounded-lg lg:h-96">
+            <Image
+              src="https://placehold.co/800x600"
+              alt="A diverse team working in a modern office"
+              data-ai-hint="diverse team office"
+              fill
+              className="object-cover"
+            />
           </div>
         </div>
       </div>

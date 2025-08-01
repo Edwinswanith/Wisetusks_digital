@@ -17,7 +17,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ["Inter", "sans-serif"],
+        body: ['"Roboto Slab"', "serif"],
         headline: ['"Space Grotesk"', "sans-serif"],
         code: ['"Source Code Pro"', "monospace"],
       },

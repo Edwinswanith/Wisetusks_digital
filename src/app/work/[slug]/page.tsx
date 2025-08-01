@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${study.title} | Wisetusks Case Study`,
+    title: `${study.title} | Huge Inc. Case Study`,
     description: study.description,
   }
 }
@@ -48,8 +48,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 <Badge key={tag} variant="secondary">{tag}</Badge>
                 ))}
             </div>
-            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-6xl">{study.title}</h1>
-            <p className="mt-4 text-xl text-muted-foreground">{study.brand}</p>
+            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-6xl">{study.brand} —</h1>
+            <p className="mt-4 text-xl text-muted-foreground font-body">{study.title}</p>
         </header>
 
         <div className="container my-8">
@@ -66,10 +66,10 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </div>
         
         <div className="container max-w-4xl py-16">
-            <div className="space-y-12">
+            <div className="space-y-12 font-body text-lg text-muted-foreground">
                 <section>
-                    <h2 className="font-headline text-3xl font-bold mb-4">The Project</h2>
-                    <p className="text-lg text-muted-foreground leading-relaxed">{study.content}</p>
+                    <h2 className="font-headline text-3xl font-bold mb-4 text-foreground">The Project</h2>
+                    <p className="leading-relaxed">{study.content}</p>
                 </section>
                 
                 <section>
@@ -85,8 +85,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 </section>
 
                 <section>
-                    <h2 className="font-headline text-3xl font-bold mb-4">The Impact</h2>
-                    <p className="text-lg text-muted-foreground leading-relaxed">The strategic solution delivered significant results, driving growth and reinforcing our client's market position. The combination of creative insight and technological execution created measurable value and a platform for future success.</p>
+                    <h2 className="font-headline text-3xl font-bold mb-4 text-foreground">The Impact</h2>
+                    <p className="leading-relaxed">The strategic solution delivered significant results, driving growth and reinforcing our client's market position. The combination of creative insight and technological execution created measurable value and a platform for future success.</p>
                 </section>
             </div>
 

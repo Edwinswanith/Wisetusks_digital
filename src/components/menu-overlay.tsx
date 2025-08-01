@@ -35,7 +35,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
         <div className="container flex h-full flex-col">
           <div className="flex h-20 items-center justify-between">
             <Link href="/" className="font-headline text-2xl font-bold" onClick={onClose}>
-              Wisetusks
+              Huge
             </Link>
             <Button variant="ghost" size="icon" onClick={onClose}>
               <X className="h-6 w-6" />
@@ -47,7 +47,7 @@ export default function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               {navItems.map((item, index) => (
                 <li
                   key={item.href}
-                  className="overflow-hidden"
+                  className={cn("overflow-hidden transition-transform duration-300", isOpen ? "translate-y-0" : "-translate-y-full")}
                   style={{ animationDelay: `${150 + index * 100}ms` }}
                 >
                   <Link

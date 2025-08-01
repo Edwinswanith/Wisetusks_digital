@@ -5,8 +5,8 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Wisetusks Digital Showcase",
-  description: "Future-defining work by Wisetusks, a digital innovation agency.",
+  title: "Huge Inc. | Digital Agency",
+  description: "We are a global experience agency that creates innovative products and experiences, driving growth for the world’s most ambitious brands.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -27,11 +27,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Code+Pro&family=Space+Grotesk:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Source+Code+Pro&family=Space+Grotesk:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased bg-background">
+      <body className="font-body antialiased bg-background text-foreground">
         <div className="relative flex min-h-dvh flex-col">
           <SiteHeader />
           <main className="flex-1">{children}</main>

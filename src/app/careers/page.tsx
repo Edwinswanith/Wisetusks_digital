@@ -2,8 +2,8 @@ import CareersSection from "@/components/sections/careers-section";
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Careers | Wisetusks',
-  description: 'Join our collective of dreamers and doers. Explore a career that inspires at Wisetusks.',
+  title: 'Careers | Huge Inc.',
+  description: 'Join our collective of dreamers and doers. Explore a career that inspires.',
 }
 
 export default function CareersPage() {

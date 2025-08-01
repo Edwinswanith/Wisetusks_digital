@@ -1,107 +1,110 @@
-import { Icons } from "@/components/icons";
-
 export const capabilities = [
   {
-    icon: Icons.ai,
     title: "AI Transformation",
-    description: "We integrate cutting-edge AI to revolutionize your business, from automating workflows to creating intelligent ad campaigns that convert.",
-    image: "https://placehold.co/800x1000",
-    dataAiHint: "artificial intelligence brain"
+    description: "We embed AI across the product, marketing and operational lifecycle — from dynamic personalization to Intelligent Experiences that guide users, recommend products and resolve issues in real time.",
   },
   {
-    icon: Icons.product,
     title: "Product & Platform Innovation",
-    description: "From concept to launch, we build digital products that captivate users and deliver tangible business results, backed by stunning video content.",
-    image: "https://placehold.co/800x1000",
-    dataAiHint: "digital product interface"
+    description: "We design award-winning experiences underpinned by scalable, cloud-native technologies and composable architectures.",
   },
   {
-    icon: Icons.marketing,
     title: "Intelligent Marketing",
-    description: "Our data-driven marketing strategies, including cinematic video shoots and targeted ad making, create impactful brand experiences and accelerate growth.",
-    image: "https://placehold.co/800x1000",
-    dataAiHint: "marketing analytics dashboard"
+    description: "We help brands transform marketing through intelligence — using data, AI and automation to personalize experiences, scale content and optimize performance.",
   },
 ];
 
 export const caseStudies = [
   {
     id: 1,
-    slug: "quantumleap-ai-ad-optimization",
-    brand: "QuantumLeap",
-    title: "AI-Powered Ad Campaign Optimization",
-    description: "Revolutionizing ad spend with a predictive analytics platform.",
-    content: "For QuantumLeap, we developed an AI-powered platform to optimize their ad campaigns. By leveraging machine learning, the system predicts audience behavior and automates ad creation and placement. This resulted in a 30% reduction in cost-per-acquisition and a 40% increase in conversion rates, setting a new industry standard.",
+    slug: "google-future-of-google",
+    brand: "Google",
+    title: "Defining the future of Google",
+    description: "Defining the future of Google by driving their most ambitious initiatives.",
+    content: "For over 12 years, we've partnered with Google on more than 100 engagements, from refreshing the Chrome browser icon to launching AI-driven features on their blog. Our work focuses on creating intelligent, user-centric experiences that scale to billions of users, reinforcing Google's position as a global leader in technology and innovation.",
     image: "https://placehold.co/800x600",
-    tags: ["AI Transformation", "Intelligent Marketing"],
-    dataAiHint: "analytics graph screen"
+    tags: ["AI Transformation", "Product & Platform Innovation"],
+    dataAiHint: "abstract google logo"
   },
   {
     id: 2,
-    slug: "finovabank-viral-video-marketing",
-    brand: "FinovaBank",
-    title: "Viral Marketing Video Shoot",
-    description: "A user-centric brand film that captured millions of views and increased sign-ups.",
-    content: "FinovaBank partnered with us to create a compelling brand story through a cinematic video shoot. We handled everything from concept to post-production, creating a viral campaign that resonated with their target audience. The result was a 50% increase in brand awareness and a 'Best Financial Ad of the Year' award.",
+    slug: "nbcu-paris-olympics-2024",
+    brand: "NBCU",
+    title: "Introducing an Intelligent Experience to the 2024 Paris Olympics.",
+    description: "Introducing an Intelligent Experience to the 2024 Paris Olympics.",
+    content: "We partnered with NBCU to create a revolutionary viewing experience for the 2024 Paris Olympics. By integrating AI-powered features, we provided personalized content recommendations, real-time athlete stats, and interactive event timelines, transforming how millions of viewers engaged with the Games.",
     image: "https://placehold.co/800x600",
-    tags: ["Intelligent Marketing", "Product Innovation"],
-    dataAiHint: "film set camera"
+    tags: ["Intelligent Marketing", "AI Transformation"],
+    dataAiHint: "olympics paris eiffel tower"
   },
   {
     id: 3,
-    slug: "aether-cosmetics-ai-beauty-campaign",
-    brand: "Aether Cosmetics",
-    title: "AI-Driven Beauty Campaign",
-    description: "A hyper-personalized marketing campaign that boosted sales by 70%.",
-    content: "Aether Cosmetics wanted to disrupt the beauty industry. We launched a campaign using AI to analyze trends and deliver hyper-personalized product ads. The campaign featured interactive AR try-on filters and targeted video content, leading to a 70% increase in online sales and a significant boost in brand loyalty.",
+    slug: "mcdonalds-digital-transformation",
+    brand: "McDonald's",
+    title: "Driving digital transformation to create a multi-billion dollar sales channel.",
+    description: "Driving digital transformation to create a multi-billion dollar sales channel.",
+    content: "Our work with McDonald's involved a complete digital transformation of their customer experience. We designed and built a scalable, cloud-native mobile app and kiosk system, creating a new multi-billion dollar sales channel and setting the standard for the fast-food industry.",
     image: "https://placehold.co/800x600",
-    tags: ["Intelligent Marketing", "AI Transformation"],
-    dataAiHint: "cosmetics beauty products"
+    tags: ["Product & Platform Innovation", "Intelligent Marketing"],
+    dataAiHint: "mcdonalds burger fries"
   },
   {
     id: 4,
-    slug: "connectsphere-automated-comms",
-    brand: "ConnectSphere",
-    title: "Automated Internal Comms Platform",
-    description: "Building an AI-driven platform to connect a global workforce with automated video summaries.",
-    content: "ConnectSphere needed to improve internal comms. We built a platform with AI features that automatically summarize long meetings into short video clips and text, making information more accessible for their 50,000 employees worldwide, improving productivity and corporate culture.",
+    slug: "unc-health-patient-experience",
+    brand: "UNC Health",
+    title: "Reimagining the patient experience for a leading healthcare provider.",
+    description: "Reimagining the patient experience for a leading healthcare provider.",
+    content: "We helped UNC Health to reimagine their patient experience by designing a unified digital platform. This included a patient portal with AI-powered appointment scheduling, personalized health recommendations, and secure communication with doctors, improving patient outcomes and operational efficiency.",
     image: "https://placehold.co/800x600",
-    tags: ["Product Innovation", "AI Transformation"],
-    dataAiHint: "team video call"
+    tags: ["Product & Platform Innovation", "AI Transformation"],
+    dataAiHint: "doctor patient healthcare"
   },
   {
     id: 5,
-    slug: "greenleaf-ecommerce-ad-strategy",
-    brand: "GreenLeaf Organics",
-    title: "E-commerce Ad Making Strategy",
-    description: "Driving growth for an organic food brand with compelling video ads.",
-    content: "For GreenLeaf Organics, we executed a digital marketing strategy focused on creating engaging video ads for social media. By optimizing their e-commerce platform and running targeted ad campaigns with our custom-made videos, we doubled their online revenue in six months.",
+    slug: "android-brand-identity",
+    brand: "Android",
+    title: "Evolving the world's most popular OS brand identity.",
+    description: "Evolving the world's most popular OS brand identity.",
+    content: "We worked with Android to evolve their brand identity for a new era of computing. This included a refreshed logo, a new design system, and a global marketing campaign that celebrated the platform's openness and innovation, reaching billions of users worldwide.",
     image: "https://placehold.co/800x600",
     tags: ["Intelligent Marketing"],
-    dataAiHint: "fresh organic vegetables"
+    dataAiHint: "android logo robot"
+  },
+   {
+    id: 6,
+    slug: "planet-fitness-digital-membership",
+    brand: "Planet Fitness",
+    title: "Creating a digital-first membership experience.",
+    description: "Creating a digital-first membership experience.",
+    content: "We helped Planet Fitness create a digital-first membership experience with a new mobile app. Features include AI-powered workout plans, virtual classes, and progress tracking, increasing member engagement and creating a new revenue stream for the company.",
+    image: "https://placehold.co/800x600",
+    tags: ["Product & Platform Innovation", "AI Transformation"],
+    dataAiHint: "fitness gym workout"
   },
 ];
 
 export const ideas = [
     {
+        category: "AI → Sports",
         type: "Read",
-        title: "The Future of AI in Ad Making",
-        description: "How generative AI is changing the landscape of creative advertising."
+        title: "Intelligent Fan Experiences: AI to Grow Sports Fandom",
+        description: ""
     },
     {
+        category: "AI → Search",
         type: "Download",
-        title: "The Ultimate Guide to Viral Video Marketing",
-        description: "A playbook for creating video content that captures attention and drives engagement."
+        title: "The Role of Websites in the Age of AI",
+        description: ""
     },
     {
+        category: "AI → Future Visions",
         type: "Read",
         title: "Marketing Automation: A 10-Step Checklist",
-        description: "Streamline your marketing efforts without losing the human touch."
+        description: ""
     }
 ]
 
 export const offices = [
-    { city: "New York", address: "123 Innovation Dr\nSuite 100\nNew York, NY 10001" },
-    { city: "London", address: "456 Future St\nFloor 5\nLondon, UK W1F 0DP" },
-    { city: "Tokyo", address: "789 Tech Avenue\nShibuya City\nTokyo 150-0041" },
+    { city: "Brooklyn", address: "45 Main Street\nSuite 400\nBrooklyn, NY 11201" },
+    { city: "Chicago", address: "233 N Michigan Ave\nSuite 1500\nChicago, IL 60601" },
+    { city: "London", address: "22-24 Torrington Place\nLondon, UK WC1E 7HJ" },
 ]

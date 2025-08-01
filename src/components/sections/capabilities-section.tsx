@@ -1,6 +1,7 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { capabilities } from "@/lib/data";
 import { Icons } from "@/components/icons";
+import Link from "next/link";
+import { Button } from "../ui/button";
 
 const iconMap: { [key: string]: React.FC<React.SVGProps<SVGSVGElement>> } = {
   "AI Transformation": Icons.ai,
@@ -8,44 +9,48 @@ const iconMap: { [key: string]: React.FC<React.SVGProps<SVGSVGElement>> } = {
   "Intelligent Marketing": Icons.marketing,
 };
 
-
 export default function CapabilitiesSection() {
   return (
-    <section id="capabilities" className="py-20 lg:py-32 bg-secondary">
+    <section id="capabilities" className="py-20 lg:py-32 bg-background">
       <div className="container">
-        <div className="mb-12 text-center">
+        <div className="mb-12 text-center lg:text-left">
           <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
-            Our Capabilities
+            What we do
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            We offer a complete suite of services to transform your vision into
-            a digital reality.
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground lg:mx-0">
+            Intelligent Experiences demand market-leading capabilities.
           </p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((capability) => {
-            const Icon = iconMap[capability.title];
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((capability, index) => {
             return (
-              <Card
-                key={capability.title}
-                className="group transform border-2 border-transparent bg-background transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-2xl"
-              >
-                <CardHeader>
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    {Icon && <Icon className="h-8 w-8" />}
+              <div key={capability.title}>
+                  <div className="flex items-start gap-4">
+                    <span className="font-headline text-primary text-lg font-bold">0{index + 1}</span>
+                    <div>
+                        <h3 className="font-headline text-2xl font-bold mb-2">
+                            {capability.title}
+                        </h3>
+                        <p className="text-muted-foreground font-body text-lg">
+                            {capability.description}
+                        </p>
+                    </div>
                   </div>
-                  <CardTitle className="font-headline text-2xl">
-                    {capability.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {capability.description}
-                  </p>
-                </CardContent>
-              </Card>
+              </div>
             );
           })}
+        </div>
+        <div className="mt-20 border-t pt-12">
+            <div className="grid gap-12 lg:grid-cols-2">
+                <div>
+                    <h3 className="font-headline text-2xl font-bold mb-2">Powered by LIVE</h3>
+                    <p className="text-muted-foreground font-body text-lg">LIVE uses AI to analyze billions of data points, delivering actionable, culture-driven insights for growth and engagement.</p>
+                </div>
+                 <div>
+                    <h3 className="font-headline text-2xl font-bold mb-2">And industry-leading partnerships</h3>
+                    <p className="text-muted-foreground font-body text-lg">With trusted tech partners, we push the boundaries of what’s possible.</p>
+                </div>
+            </div>
         </div>
       </div>
     </section>

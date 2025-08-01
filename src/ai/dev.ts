@@ -1,4 +1,5 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/case-study-curator.ts';
+// Not currently in use, but can be re-enabled if AI features are added back.
+// import '@/ai/flows/case-study-curator.ts';

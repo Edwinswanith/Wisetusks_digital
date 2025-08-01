@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Icons } from '../icons';
@@ -18,9 +17,6 @@ export default function PartnersSection() {
   return (
     <div className="py-16 bg-background">
       <div className="container">
-        <div className="text-center">
-            <h3 className="text-sm font-semibold text-muted-foreground tracking-wider uppercase">Powering the world's most innovative companies</h3>
-        </div>
         <div className="relative mt-8 overflow-hidden">
             <div className="flex animate-marquee motion-safe:animate-marquee hover:pause group">
                 {extendedPartners.map((partner, index) => (
@@ -40,7 +36,7 @@ export default function PartnersSection() {
         .animate-marquee {
           animation: marquee 40s linear infinite;
         }
-        .hover\:pause:hover {
+        .hover\\:pause:hover {
             animation-play-state: paused;
         }
       `}</style>

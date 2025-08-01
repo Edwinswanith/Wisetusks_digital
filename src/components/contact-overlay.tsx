@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Mail, ArrowRight, Briefcase, Megaphone, HelpCircle } from "lucide-react";
+import { X, Mail, ArrowRight, Briefcase, Megaphone, HelpCircle, MessageSquare } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -14,25 +14,25 @@ const contactOptions = [
   {
     icon: Briefcase,
     title: "Become a client",
-    email: "newbiz@wisetusks.com",
+    email: "business@hugeinc.com",
     description: "Let's build something great together.",
   },
   {
     icon: Mail,
-    title: "Join our team",
-    email: "careers@wisetusks.com",
+    title: "Join us",
+    email: "jobs@hugeinc.com",
     description: "We're always looking for talent.",
   },
   {
     icon: Megaphone,
     title: "Press inquiries",
-    email: "press@wisetusks.com",
+    email: "press@hugeinc.com",
     description: "Get the latest news and assets.",
   },
   {
     icon: HelpCircle,
-    title: "General inquiries",
-    email: "hello@wisetusks.com",
+    title: "Everything else",
+    email: "hello@hugeinc.com",
     description: "For anything and everything else.",
   },
 ];
@@ -64,13 +64,28 @@ export default function ContactOverlay({ isOpen, onClose }: ContactOverlayProps)
             </Button>
           </div>
           <div className="flex flex-1 flex-col justify-center">
+            <div className="mb-12">
+                <h2 className="font-headline text-3xl md:text-4xl font-medium">
+                Chat with Us
+                </h2>
+                <p className="mt-4 text-muted-foreground">
+                Get instant answers to your questions.
+                </p>
+                 <Button asChild size="lg" className="mt-4 w-full">
+                    <Link href="#">
+                        <MessageSquare/>
+                        Start Chat
+                    </Link>
+                </Button>
+            </div>
+
             <h2 className="font-headline text-3xl md:text-4xl font-medium">
               Get in touch
             </h2>
             <p className="mt-4 text-muted-foreground">
               We'd love to hear from you. Select a topic below to get started.
             </p>
-            <div className="mt-12 grid gap-4">
+            <div className="mt-8 grid gap-4">
               {contactOptions.map((option) => (
                 <Link
                   key={option.title}
