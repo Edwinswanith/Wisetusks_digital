@@ -60,10 +60,10 @@ export default function IdeasSection() {
                 "group block transition-all duration-700 ease-out",
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               )}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              style={{ transitionDelay: `${150 + index * 150}ms` }}
             >
                 <div className="overflow-hidden rounded-lg">
-                    <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg transition-shadow duration-300 group-hover:shadow-2xl">
+                    <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2">
                         <div className="absolute inset-0 bg-background" />
                         <div className="p-8 flex flex-col justify-between h-full">
                            <div>

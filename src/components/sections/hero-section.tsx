@@ -35,7 +35,7 @@ export default function HeroSection() {
     
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 1000);
+    }, 5000); // Changed interval to 5 seconds
 
     return () => {
       timeouts.forEach(clearTimeout);
@@ -55,8 +55,8 @@ export default function HeroSection() {
             fill
             priority={index === 0}
             className={cn(
-              "object-cover transition-opacity duration-300 ease-in-out",
-              index === currentImageIndex ? "opacity-100" : "opacity-0"
+              "object-cover transition-opacity duration-1000 ease-in-out", // Slower fade
+              index === currentImageIndex ? "opacity-20" : "opacity-0" // Darker overlay effect
             )}
           />
         ))}
@@ -67,7 +67,7 @@ export default function HeroSection() {
         <h1 className="font-headline text-5xl font-bold leading-tight tracking-tighter md:text-7xl lg:text-8xl">
           {headlines.map((line, index) => (
             <span key={index} className="block overflow-hidden">
-              <span className={cn("block transform-gpu opacity-0 transition-all duration-500 ease-out", visibleHeadlines[index] && "translate-y-0 opacity-100", !visibleHeadlines[index] && "translate-y-12")}>
+              <span className={cn("block transform-gpu opacity-0 transition-all duration-700 ease-out", visibleHeadlines[index] && "translate-y-0 opacity-100", !visibleHeadlines[index] && "translate-y-12")}>
                 {line}
               </span>
             </span>

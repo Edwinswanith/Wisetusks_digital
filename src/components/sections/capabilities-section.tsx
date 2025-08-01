@@ -1,6 +1,11 @@
+
+"use client";
+
+import { useState, useEffect, useRef } from 'react';
 import { capabilities } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Icons } from "@/components/icons";
+import { cn } from '@/lib/utils';
 
 const iconMap: { [key: string]: React.FC<React.SVGProps<SVGSVGElement>> } = {
   "AI Transformation": Icons.ai,
@@ -9,10 +14,38 @@ const iconMap: { [key: string]: React.FC<React.SVGProps<SVGSVGElement>> } = {
 };
 
 export default function CapabilitiesSection() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section id="capabilities" className="py-20 lg:py-32 bg-secondary animate-fade-in-up">
+    <section id="capabilities" ref={sectionRef} className="py-20 lg:py-32 bg-secondary overflow-hidden">
       <div className="container">
-        <div className="mb-12 text-center">
+        <div className={cn("mb-12 text-center transition-all duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
           <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
             Our Capabilities
           </h2>
@@ -21,15 +54,16 @@ export default function CapabilitiesSection() {
           </p>
         </div>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((capability) => {
+          {capabilities.map((capability, index) => {
              const Icon = iconMap[capability.title];
             return (
               <Card
                 key={capability.title}
-                className="group transform border-2 border-transparent bg-background transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-2xl"
+                className={cn("group transform border-2 border-transparent bg-background transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-2xl", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}
+                style={{ transitionDelay: `${index * 150}ms` }}
               >
                 <CardHeader>
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                     <Icon className="h-8 w-8" />
                   </div>
                   <CardTitle className="font-headline text-2xl">
