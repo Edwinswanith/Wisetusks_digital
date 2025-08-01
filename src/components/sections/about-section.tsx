@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 lg:py-32">
+    <section id="about" className="py-20 lg:py-32 animate-fade-in-up">
         <div className="container">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
                 <div className="space-y-6">

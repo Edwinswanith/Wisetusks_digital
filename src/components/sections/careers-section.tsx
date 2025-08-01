@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function CareersSection() {
   return (
-    <section id="careers" className="py-20 lg:py-32">
+    <section id="careers" className="py-20 lg:py-32 animate-fade-in-up">
       <div className="container">
           <div className="relative h-[500px] overflow-hidden rounded-2xl">
             <Image

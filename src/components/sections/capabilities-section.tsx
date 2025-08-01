@@ -10,7 +10,7 @@ const iconMap: { [key: string]: React.FC<React.SVGProps<SVGSVGElement>> } = {
 
 export default function CapabilitiesSection() {
   return (
-    <section id="capabilities" className="py-20 lg:py-32 bg-secondary">
+    <section id="capabilities" className="py-20 lg:py-32 bg-secondary animate-fade-in-up">
       <div className="container">
         <div className="mb-12 text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">

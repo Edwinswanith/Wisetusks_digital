@@ -72,7 +72,7 @@ export const caseStudies = [
     title: 'Streamlining Workflows with AI',
     description: 'Boosting productivity by automating repetitive business processes.',
     content: 'We implemented a custom AI automation solution for a large enterprise client to streamline their internal workflows. By automating data entry, report generation, and customer support triage, we reduced manual effort by 80% and allowed their team to focus on high-value strategic tasks, significantly improving overall productivity.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1677756119517-756a188d2278?q=80&w=1600&auto=format&fit=crop',
     tags: ['AI Transformation'],
     dataAiHint: 'automation workflow charts'
   }
