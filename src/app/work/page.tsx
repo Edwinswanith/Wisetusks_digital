@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { caseStudies } from "@/lib/data";
@@ -33,8 +34,8 @@ export default function WorkPage() {
                     </p>
                     </div>
                     <div className="flex flex-col gap-16">
-                        {caseStudies.map((study) => (
-                            <CaseStudyCard key={study.id} study={study} />
+                        {caseStudies.map((study, index) => (
+                            <CaseStudyCard key={study.id} study={study} index={index} />
                         ))}
                     </div>
                 </div>
