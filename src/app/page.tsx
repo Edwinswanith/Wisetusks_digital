@@ -10,12 +10,16 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <AboutSection />
-      <CapabilitiesSection />
+      <div className="bg-background">
+        <AboutSection />
+        <CapabilitiesSection />
+      </div>
       <WorkSection />
-      <PartnersSection />
-      <IdeasSection />
-      <CareersSection />
+      <div className="bg-background">
+        <PartnersSection />
+        <IdeasSection />
+        <CareersSection />
+      </div>
     </>
   );
 }

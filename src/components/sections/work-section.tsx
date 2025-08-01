@@ -4,101 +4,108 @@
 import { caseStudies } from "@/lib/data";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import useEmblaCarousel from 'embla-carousel-react'
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function WorkSection() {
-  const [activeCard, setActiveCard] = useState(0);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev()
+  }, [emblaApi])
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi])
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const cardIndex = parseInt(entry.target.getAttribute('data-index') || '0', 10);
-            setActiveCard(cardIndex);
-          }
-        });
-      },
-      {
-        root: null, // viewport
-        rootMargin: '-50% 0px -50% 0px', // Trigger when the element is in the vertical center
-        threshold: 0,
-      }
-    );
-
-    const currentCardRefs = cardRefs.current;
-    currentCardRefs.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => {
-      currentCardRefs.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
+    if (!emblaApi) return;
+    const onSelect = () => {
+      setActiveIndex(emblaApi.selectedScrollSnap());
     };
-  }, []);
+    emblaApi.on("select", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi]);
 
   return (
-    <section id="work" className="py-20 lg:py-32 overflow-hidden bg-background" ref={sectionRef}>
-      <div className="container mb-12 text-center">
-        <h2 className="font-headline text-5xl font-bold tracking-tight md:text-6xl">
-          Work—
-        </h2>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground mx-auto font-body">
-          Ambitious work for ambitious brands.
-        </p>
-      </div>
-
-      <div className="relative">
-        <div className="sticky top-0 h-dvh flex items-center justify-center">
-            <div className="relative w-full h-full">
-                {caseStudies.map((study, index) => (
-                    <Image
-                    key={study.id}
-                    src={study.image}
-                    alt={study.title}
-                    data-ai-hint={study.dataAiHint}
-                    fill
-                    priority={index === 0}
-                    className={cn(
-                        "object-cover transition-opacity duration-1000 ease-in-out",
-                        activeCard === index ? "opacity-100" : "opacity-0"
-                    )}
-                    />
-                ))}
-                <div className="absolute inset-0 bg-black/60" />
-            </div>
-        </div>
-
-        <div className="relative z-10 -mt-[100dvh]">
+    <section id="work" className="relative w-full overflow-hidden bg-black text-white" >
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
           {caseStudies.map((study, index) => (
-            <div
+            <div 
               key={study.id}
-              ref={(el) => { cardRefs.current[index] = el; }}
-              data-index={index}
-              className="h-dvh flex items-center justify-center text-white"
+              className="relative flex min-w-0 flex-[0_0_100%] h-dvh items-center justify-center p-8"
             >
-                <div className={cn("container transition-all duration-500 ease-out", activeCard === index ? "opacity-100 scale-100" : "opacity-20 scale-95")}>
-                    <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                        <div className={cn("transition-all duration-700", activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0')}>
-                            <h3 className="font-headline text-4xl md:text-6xl font-bold">{study.title}</h3>
-                        </div>
-                        <div className={cn("transition-all duration-700 delay-200", activeCard === index ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0')}>
-                           <p className="font-body text-lg text-white/80">{study.description}</p>
-                           <Button asChild variant="link" className="p-0 mt-4 text-lg">
-                               <Link href={`/work/${study.slug}`}>View Case Study &rarr;</Link>
-                           </Button>
-                        </div>
+              {/* Background Image */}
+               <Image
+                src={study.image}
+                alt={study.title}
+                data-ai-hint={study.dataAiHint}
+                fill
+                priority={index === 0}
+                className={cn(
+                    "object-cover transition-opacity duration-1000 ease-in-out",
+                    activeIndex === index ? "opacity-30" : "opacity-0"
+                )}
+              />
+              <div className="container relative z-10 mx-auto text-center">
+                <div className={cn("transition-all duration-700 ease-out", activeIndex === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12")}>
+                    <div className="absolute top-1/2 left-8 -translate-y-[150px]">
+                        <p className="text-lg font-code text-muted-foreground">W — {String(index + 1).padStart(2, '0')}</p>
+                        <h2 className="font-headline text-8xl font-bold text-left">{study.brand}</h2>
+                    </div>
+
+                    <div className="relative mx-auto w-full max-w-lg aspect-[4/3]">
+                        <Image
+                            src={study.image}
+                            alt={study.title}
+                            data-ai-hint={study.dataAiHint}
+                            fill
+                            className={cn(
+                                "object-contain transition-all duration-1000 ease-out",
+                                activeIndex === index ? "opacity-100 scale-100" : "opacity-0 scale-90"
+                            )}
+                        />
+                    </div>
+                    
+                    <div className="mt-8 max-w-md mx-auto">
+                        <p className="text-xl text-muted-foreground">{study.description}</p>
+                        <Button asChild variant="link" className="mt-4 text-lg text-white">
+                            <Link href={`/work/${study.slug}`}>View Case Study <ArrowRight /></Link>
+                        </Button>
                     </div>
                 </div>
+              </div>
             </div>
           ))}
         </div>
       </div>
+       <div className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 flex items-center gap-4">
+            <Button onClick={scrollPrev} variant="outline" size="icon" className="bg-transparent text-white hover:bg-white/10 hover:text-white">
+                <ArrowLeft />
+            </Button>
+            <div className="flex items-center gap-2">
+            {caseStudies.map((_, index) => (
+                <button 
+                    key={index} 
+                    onClick={() => emblaApi?.scrollTo(index)}
+                    className={cn(
+                        "h-2 w-2 rounded-full transition-all",
+                        activeIndex === index ? "w-8 bg-primary" : "bg-muted/50"
+                    )}
+                />
+            ))}
+            </div>
+            <Button onClick={scrollNext} variant="outline" size="icon" className="bg-transparent text-white hover:bg-white/10 hover:text-white">
+                <ArrowRight />
+            </Button>
+        </div>
     </section>
   );
 }
