@@ -1,0 +1,105 @@
+import { caseStudies } from "@/lib/data";
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import type { Metadata } from 'next'
+
+type Props = {
+  params: { slug: string }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const study = caseStudies.find((s) => s.slug === params.slug);
+
+  if (!study) {
+    return {
+      title: 'Case Study Not Found',
+    }
+  }
+
+  return {
+    title: `${study.title} | Wisetusks Case Study`,
+    description: study.description,
+  }
+}
+
+export function generateStaticParams() {
+  return caseStudies.map((study) => ({
+    slug: study.slug,
+  }));
+}
+
+export default function CaseStudyPage({ params }: { params: { slug: string } }) {
+  const study = caseStudies.find((s) => s.slug === params.slug);
+
+  if (!study) {
+    notFound();
+  }
+
+  return (
+    <div className="bg-background pt-20">
+      <article>
+        <header className="container py-12 text-center">
+            <div className="mb-4 flex justify-center flex-wrap gap-2">
+                {study.tags.map(tag => (
+                <Badge key={tag} variant="secondary">{tag}</Badge>
+                ))}
+            </div>
+            <h1 className="font-headline text-4xl font-bold tracking-tight md:text-6xl">{study.title}</h1>
+            <p className="mt-4 text-xl text-muted-foreground">{study.brand}</p>
+        </header>
+
+        <div className="container my-8">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-2xl">
+                <Image
+                    src={study.image}
+                    alt={study.title}
+                    data-ai-hint={study.dataAiHint}
+                    fill
+                    className="object-cover"
+                    priority
+                />
+            </div>
+        </div>
+        
+        <div className="container max-w-4xl py-16">
+            <div className="space-y-12">
+                <section>
+                    <h2 className="font-headline text-3xl font-bold mb-4">The Project</h2>
+                    <p className="text-lg text-muted-foreground leading-relaxed">{study.content}</p>
+                </section>
+                
+                <section>
+                    <div className="relative aspect-video w-full overflow-hidden rounded-xl shadow-lg">
+                        <Image 
+                            src="https://placehold.co/1200x800"
+                            alt="Detailed project image"
+                            fill
+                            className="object-cover"
+                            data-ai-hint="data charts"
+                        />
+                    </div>
+                </section>
+
+                <section>
+                    <h2 className="font-headline text-3xl font-bold mb-4">The Impact</h2>
+                    <p className="text-lg text-muted-foreground leading-relaxed">The strategic solution delivered significant results, driving growth and reinforcing our client's market position. The combination of creative insight and technological execution created measurable value and a platform for future success.</p>
+                </section>
+            </div>
+
+            <div className="mt-16 border-t pt-8 text-center">
+                <Button asChild variant="outline" size="lg">
+                    <Link href="/work">
+                    <ArrowLeft />
+                    See All Work
+                    </Link>
+                </Button>
+            </div>
+        </div>
+      </article>
+    </div>
+  );
+}
